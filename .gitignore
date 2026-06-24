@@ -1,0 +1,4 @@
+.DS_Store
+*.log
+site/images/Untitled
+.playwright-mcp/

@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>きなり ／ kinari hair — 素材のままで、美しい。</title>
+<meta name="description" content="自由が丘の美容室「きなり / kinari hair」。変えるのではなく、引き出す。あなたの髪という素材を、いちばん心地よく見える形へ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+JP:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+<style>
+:root{
+  --bg:#16201b; --bg2:#0f1714; --panel:#1f2d25; --panel2:#243a30;
+  --cream:#f1ece2; --moss:#7e8f6e; --beige:#c0a38f;
+  --line:rgba(241,236,226,.14); --muted:rgba(241,236,226,.60); --muted2:rgba(241,236,226,.42);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg2);color:var(--cream);
+  font-family:"Noto Serif JP",serif;font-weight:400;line-height:1.9;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;letter-spacing:.04em}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none;transition:color .4s ease,opacity .4s ease}
+.kinari{font-family:"Noto Serif JP",serif}
+.lat{font-family:"Cormorant Garamond",serif;font-weight:400;letter-spacing:.18em}
+.sans{font-family:"Noto Sans JP",sans-serif;letter-spacing:.06em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;width:100%}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px)}
+.is-ready .reveal,.no-anim .reveal{opacity:1;transform:none}
+.ch{display:inline-block;will-change:transform,opacity}
+
+/* header */
+.hdr{position:fixed;top:0;left:0;width:100%;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 28px;transition:background .5s ease,backdrop-filter .5s ease,padding .5s ease}
+.hdr.scrolled{background:rgba(15,23,20,.78);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);padding:14px 28px}
+.brand{line-height:1.15}
+.brand__jp{font-size:22px;font-weight:500;letter-spacing:.22em;display:block}
+.brand__en{font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:.32em;
+  text-transform:lowercase;color:var(--muted);display:inline-block;margin-top:3px;
+  padding-top:5px;border-top:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:34px}
+.nav a{font-family:"Noto Sans JP",sans-serif;font-size:12px;letter-spacing:.14em;font-weight:400;color:var(--muted)}
+.nav a:hover{color:var(--moss)}
+.nav__cta{font-family:"Noto Sans JP",sans-serif;font-size:12px;letter-spacing:.18em;
+  border:1px solid var(--line);padding:12px 22px;color:var(--cream);min-height:44px;display:inline-flex;align-items:center;transition:background .4s,border-color .4s}
+.nav__cta:hover{background:var(--moss);border-color:var(--moss);color:#16201b}
+.burger{display:none;flex-direction:column;gap:6px;background:none;border:0;cursor:pointer;
+  width:44px;height:44px;align-items:center;justify-content:center}
+.burger span{width:24px;height:1px;background:var(--cream);transition:transform .4s,opacity .4s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* mobile overlay */
+.overlay{position:fixed;inset:0;z-index:55;background:rgba(15,23,20,.97);
+  backdrop-filter:blur(6px);display:flex;flex-direction:column;justify-content:center;
+  align-items:center;gap:30px;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.overlay.open{opacity:1;pointer-events:auto}
+.overlay a{font-size:20px;letter-spacing:.18em}
+.overlay .lat{font-size:13px;color:var(--muted);display:block;text-align:center;margin-top:4px}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;width:100%;overflow:hidden;display:flex}
+.hero__bg{position:absolute;inset:-8% 0;background-image:url(images/hero.webp);
+  background-size:cover;background-position:60% center;will-change:transform}
+.hero__veil{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(15,23,20,.55) 0%,rgba(15,23,20,.25) 38%,rgba(15,23,20,.72) 78%,rgba(15,23,20,.95) 100%),
+  linear-gradient(90deg,rgba(22,32,27,.5) 0%,rgba(22,32,27,0) 55%)}
+.hero__inner{position:relative;z-index:2;margin-top:auto;width:100%}
+.hero__en{font-family:"Cormorant Garamond",serif;font-size:clamp(15px,2vw,20px);
+  font-style:italic;letter-spacing:.22em;color:var(--beige);margin-bottom:22px}
+.hero h1{font-size:clamp(34px,6.4vw,76px);font-weight:500;line-height:1.42;
+  letter-spacing:.12em;margin-bottom:26px}
+.hero__sub{font-size:clamp(13px,1.5vw,16px);color:var(--muted);max-width:34em;line-height:2.1;margin-bottom:38px}
+.hero__cta{display:inline-flex;align-items:center;gap:14px;min-height:48px;
+  padding:15px 34px;border:1px solid rgba(241,236,226,.45);
+  font-family:"Noto Sans JP",sans-serif;font-size:13px;letter-spacing:.16em;
+  transition:background .4s,border-color .4s,color .4s}
+.hero__cta:hover{background:var(--cream);border-color:var(--cream);color:#16201b}
+.hero__cta .arrow{font-family:"Cormorant Garamond",serif}
+.scroll-ind{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--muted2)}
+.scroll-ind .lat{font-size:10px;letter-spacing:.3em}
+.scroll-ind .bar{width:1px;height:54px;background:linear-gradient(var(--muted2),transparent);
+  position:relative;overflow:hidden}
+.scroll-ind .bar::after{content:"";position:absolute;top:-50%;left:0;width:1px;height:50%;
+  background:var(--cream);animation:scrolldown 2.4s ease-in-out infinite}
+@keyframes scrolldown{0%{top:-50%}60%,100%{top:100%}}
+
+/* section base */
+.section{padding:clamp(86px,11vw,148px) 0;position:relative}
+.sec-head{margin-bottom:clamp(44px,5vw,72px)}
+.sec-head.center{text-align:center}
+.sec-label{font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.4em;
+  text-transform:lowercase;color:var(--moss);display:inline-block;margin-bottom:20px}
+.sec-label::before{content:"—— ";color:var(--muted2)}
+.sec-title{font-size:clamp(26px,4vw,42px);font-weight:500;letter-spacing:.1em;line-height:1.6;margin-bottom:18px}
+.sec-lead{font-size:clamp(14px,1.5vw,17px);color:var(--muted);letter-spacing:.08em}
+
+/* concept */
+.concept{background:var(--bg)}
+.concept__grid{display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
+.concept__media{position:relative;overflow:hidden}
+.concept__media .ph{aspect-ratio:3/4;overflow:hidden}
+.concept__media img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);will-change:transform}
+.concept__media .cap{position:absolute;left:20px;bottom:18px;font-family:"Cormorant Garamond",serif;
+  font-style:italic;font-size:14px;letter-spacing:.16em;color:var(--cream);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.concept__body{display:flex;flex-direction:column;gap:30px}
+.concept__block h3{font-size:18px;font-weight:500;letter-spacing:.12em;margin-bottom:12px;color:var(--cream)}
+.concept__block p{font-size:14.5px;color:var(--muted);line-height:2.15}
+.concept__block .lat{display:block;font-size:11px;letter-spacing:.3em;color:var(--moss);margin-bottom:8px}
+
+/* menu */
+.menu{background:var(--bg2)}
+.menu__grid{display:grid;grid-template-columns:1fr;gap:clamp(40px,5vw,64px)}
+.cat__head{display:flex;align-items:baseline;gap:16px;padding-bottom:18px;
+  margin-bottom:8px;border-bottom:1px solid var(--line)}
+.cat__head .lat{font-size:22px;letter-spacing:.16em;color:var(--moss)}
+.cat__head .jp{font-size:16px;font-weight:500;letter-spacing:.14em}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:18px 0;border-bottom:1px solid rgba(241,236,226,.07)}
+.mrow:last-child{border-bottom:0}
+.mrow__name{font-size:15.5px;font-weight:500;letter-spacing:.08em}
+.mrow__desc{grid-column:1;font-size:12.5px;color:var(--muted2);font-family:"Noto Sans JP",sans-serif;margin-top:5px;letter-spacing:.04em;line-height:1.8}
+.mrow__meta{grid-column:2;grid-row:1/3;text-align:right;align-self:start}
+.mrow__price{font-family:"Cormorant Garamond",serif;font-size:21px;letter-spacing:.04em;white-space:nowrap}
+.mrow__time{font-family:"Noto Sans JP",sans-serif;font-size:11px;color:var(--muted2);letter-spacing:.1em;margin-top:2px}
+.menu__note{margin-top:48px;padding:26px 30px;background:var(--panel);border:1px solid var(--line);
+  font-size:13.5px;color:var(--muted);letter-spacing:.06em;line-height:2;text-align:center}
+.menu__note .lat{display:block;font-size:11px;letter-spacing:.28em;color:var(--moss);margin-bottom:8px}
+
+/* staff */
+.staff{background:var(--bg)}
+.staff__grid{display:grid;grid-template-columns:1fr;gap:40px}
+.scard__ph{aspect-ratio:1/1;overflow:hidden;margin-bottom:22px}
+.scard__ph img{width:100%;height:100%;object-fit:cover;transition:opacity .5s ease,transform 6s ease}
+.scard:hover .scard__ph img{opacity:.85}
+.scard__role{font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:.26em;color:var(--moss);text-transform:uppercase}
+.scard__name{font-size:21px;font-weight:500;letter-spacing:.16em;margin:8px 0 4px}
+.scard__name small{font-size:12px;color:var(--muted2);letter-spacing:.1em;margin-left:8px}
+.scard__skill{font-family:"Noto Sans JP",sans-serif;font-size:12px;color:var(--muted2);letter-spacing:.06em;margin-bottom:14px}
+.scard__quote{font-size:14px;color:var(--muted);line-height:2;letter-spacing:.06em}
+
+/* style gallery */
+.styles{background:var(--bg2);overflow:hidden}
+.styleSwiper{overflow:visible;padding-bottom:10px}
+.styleSwiper .swiper-slide{width:clamp(280px,42vw,520px);transition:opacity .6s ease}
+.styleSwiper .swiper-slide:not(.swiper-slide-active){opacity:.4}
+.sslide__ph{aspect-ratio:4/5;overflow:hidden}
+.sslide__ph img{width:100%;height:100%;object-fit:cover}
+.sslide__label{display:flex;align-items:baseline;gap:14px;margin-top:18px}
+.sslide__num{font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.2em;color:var(--moss)}
+.sslide__txt{font-size:14.5px;letter-spacing:.1em;color:var(--cream)}
+.styles__foot{display:flex;align-items:center;gap:18px;margin-top:40px}
+.sw-btn{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--cream);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-size:18px;transition:background .4s,color .4s}
+.sw-btn:hover{background:var(--moss);color:#16201b}
+
+/* photo gallery */
+.photos{background:var(--bg)}
+.photos__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ptile{position:relative;aspect-ratio:4/3;overflow:hidden;cursor:pointer;display:block;
+  background:linear-gradient(150deg,#243a30,#16201b 70%)}
+.ptile img{width:100%;height:100%;object-fit:cover;transition:opacity .5s ease,transform 6s ease}
+.ptile:hover img{opacity:.82}
+.ptile.gradient{display:flex;align-items:flex-end}
+.ptile__cap{position:absolute;left:0;bottom:0;width:100%;padding:18px 20px;z-index:2;
+  background:linear-gradient(transparent,rgba(15,23,20,.82));}
+.ptile__cap .en{font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:.22em;color:var(--beige);display:block}
+.ptile__cap .jp{font-family:"Noto Sans JP",sans-serif;font-size:12px;color:var(--cream);letter-spacing:.06em;margin-top:3px}
+.ptile .leaf{position:absolute;top:18px;left:20px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:13px;letter-spacing:.16em;color:rgba(241,236,226,.5)}
+.glightbox-clean .gslide-description{background:var(--bg)!important}
+.lb-inline{background:var(--bg);color:var(--cream);max-width:760px;padding:0}
+.lb-inline .panel{aspect-ratio:16/10;background:linear-gradient(150deg,#2b4438,#0f1714 75%);display:flex;align-items:center;justify-content:center}
+.lb-inline .panel .lat{font-family:"Cormorant Garamond",serif;font-size:20px;letter-spacing:.24em;color:var(--beige)}
+.lb-inline .meta{padding:22px 26px}
+.lb-inline .meta h4{font-size:18px;font-weight:500;letter-spacing:.12em;margin-bottom:8px}
+.lb-inline .meta p{font-size:13px;color:var(--muted);font-family:"Noto Sans JP",sans-serif;line-height:1.9}
+
+/* access */
+.access{background:var(--bg2)}
+.access__grid{display:grid;grid-template-columns:1fr;gap:44px}
+.access__info dl{display:grid;grid-template-columns:max-content 1fr;gap:16px 26px;margin-top:6px}
+.access__info dt{font-family:"Cormorant Garamond",serif;font-size:12px;letter-spacing:.2em;color:var(--moss);text-transform:uppercase;padding-top:3px}
+.access__info dd{font-size:14px;color:var(--cream);line-height:1.95;letter-spacing:.06em}
+.access__info dd small{color:var(--muted2);font-size:12px;display:block;margin-top:2px;font-family:"Noto Sans JP",sans-serif}
+.access__map{position:relative;min-height:340px;border:1px solid var(--line);overflow:hidden;background:var(--panel)}
+.access__map iframe{width:100%;height:100%;min-height:340px;border:0;filter:grayscale(.4) saturate(.7) brightness(.85)}
+
+/* reserve */
+.reserve{position:relative;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,#243a30 0%,#16201b 45%,#0f1714 100%)}
+.reserve__inner{text-align:center;position:relative;z-index:2}
+.reserve__en{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(15px,2vw,20px);letter-spacing:.22em;color:var(--beige);margin-bottom:22px}
+.reserve h2{font-size:clamp(24px,4vw,40px);font-weight:500;letter-spacing:.12em;line-height:1.6;margin-bottom:20px}
+.reserve p{color:var(--muted);font-size:14px;max-width:30em;margin:0 auto 40px;line-height:2.1}
+.reserve__btns{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:center}
+.btn-primary{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:18px 46px;
+  background:var(--cream);color:#16201b;font-family:"Noto Sans JP",sans-serif;font-size:14px;letter-spacing:.16em;
+  transition:background .4s,transform .4s}
+.btn-primary:hover{background:var(--moss)}
+.btn-ghost{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:18px 38px;
+  border:1px solid var(--line);font-family:"Noto Sans JP",sans-serif;font-size:14px;letter-spacing:.12em;color:var(--cream);
+  transition:border-color .4s,color .4s}
+.btn-ghost:hover{border-color:var(--moss);color:var(--moss)}
+.reserve__mock{margin-top:34px;font-family:"Noto Sans JP",sans-serif;font-size:11px;letter-spacing:.1em;color:var(--muted2)}
+
+/* footer */
+.foot{background:var(--bg2);border-top:1px solid var(--line);padding:80px 0 40px}
+.foot__catch{font-size:clamp(22px,3.5vw,34px);font-weight:500;letter-spacing:.14em;margin-bottom:44px}
+.foot__row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;align-items:flex-start}
+.foot__brand .brand__jp{font-size:20px}
+.foot__nav{display:flex;flex-wrap:wrap;gap:22px}
+.foot__nav a{font-family:"Noto Sans JP",sans-serif;font-size:12px;letter-spacing:.12em;color:var(--muted)}
+.foot__nav a:hover{color:var(--moss)}
+.foot__sns a{font-family:"Cormorant Garamond",serif;font-size:13px;letter-spacing:.2em;color:var(--muted)}
+.foot__sns a:hover{color:var(--moss)}
+.foot__copy{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);
+  font-family:"Cormorant Garamond",serif;font-size:11px;letter-spacing:.24em;color:var(--muted2);text-align:center}
+
+@media(min-width:768px){
+  .concept__grid{grid-template-columns:0.85fr 1fr;gap:64px}
+  .concept__grid.flip .concept__media{order:2}
+  .menu__grid{grid-template-columns:1fr 1fr;gap:56px 72px}
+  .staff__grid{grid-template-columns:repeat(3,1fr);gap:30px}
+  .access__grid{grid-template-columns:1fr 1.1fr;gap:56px;align-items:stretch}
+  .photos__grid{grid-template-columns:repeat(4,1fr)}
+}
+@media(min-width:1025px){
+  .nav{gap:38px}
+  .hero h1{line-height:1.4}
+}
+@media(max-width:767px){
+  .nav{display:none}
+  .burger{display:flex}
+  .hdr{padding:16px 20px}
+  .wrap{padding:0 20px}
+  .mrow__meta{grid-row:auto;grid-column:1;text-align:left;margin-top:6px}
+  .mrow__meta{display:flex;align-items:baseline;gap:14px}
+  .mrow__time{margin-top:0}
+  .styleSwiper .swiper-slide{width:80vw}
+  .foot__row{flex-direction:column}
+  /* SP専用：縦長ヒーロー画像。差し替え可：images/hero-sp.webp */
+  .hero__bg{background-image:url(images/hero-sp.webp);background-position:center 28%}
+  .hero{min-height:560px}
+  .scroll-ind{display:none} /* SPではCTAと重なるため非表示 */
+  /* reserve SP整形 */
+  .reserve{padding:78px 0 92px}
+  .reserve h2{font-size:21px;letter-spacing:.02em;line-height:1.7}
+  .reserve p{font-size:13.5px}
+  .reserve__btns{flex-direction:column;gap:14px;margin-top:8px}
+  .reserve__btns .btn-primary,.reserve__btns .btn-ghost{width:100%;justify-content:center}
+  .btn-primary{flex-direction:column;gap:3px;padding:15px 22px;line-height:1.5;min-height:64px}
+  .btn-primary .lat{font-size:13px;letter-spacing:.08em}
+  .btn-ghost{padding:16px 22px}
+  .reserve__mock{font-size:11px;line-height:1.9}
+}
+@media(prefers-reduced-motion:reduce){
+  .scroll-ind .bar::after{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hdr">
+    <a href="#top" class="brand" data-target="#top">
+      <span class="brand__jp kinari">きなり</span>
+      <span class="brand__en">kinari hair</span>
+    </a>
+    <nav class="nav">
+      <a href="#concept" data-target="#concept">concept</a>
+      <a href="#menu" data-target="#menu">menu</a>
+      <a href="#staff" data-target="#staff">stylist</a>
+      <a href="#styles" data-target="#styles">style</a>
+      <a href="#access" data-target="#access">access</a>
+      <a href="#reserve" class="nav__cta" data-target="#reserve">ご予約・ご相談</a>
+    </nav>
+    <button class="burger" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="overlay">
+    <a href="#concept" data-target="#concept">concept<span class="lat">コンセプト</span></a>
+    <a href="#menu" data-target="#menu">menu<span class="lat">メニュー・料金</span></a>
+    <a href="#staff" data-target="#staff">stylist<span class="lat">スタイリスト</span></a>
+    <a href="#styles" data-target="#styles">style<span class="lat">スタイル</span></a>
+    <a href="#access" data-target="#access">access<span class="lat">アクセス</span></a>
+    <a href="#reserve" data-target="#reserve">reserve<span class="lat">ご予約・ご相談</span></a>
+  </div>
+
+  <main id="top">
+
+    <!-- 1. HERO -->
+    <section class="hero" data-screen-label="Hero">
+      <div class="hero__bg"></div>
+      <div class="hero__veil"></div>
+      <div class="hero__inner">
+        <div class="wrap" style="padding-bottom:clamp(70px,11vh,120px)">
+          <p class="hero__en reveal">a brand-new morning, naturally.</p>
+          <h1>素材のままで、美しい。</h1>
+          <p class="hero__sub reveal">忙しい毎日を生きる大人へ。手をかけすぎず、自然なツヤを纏う髪へ。</p>
+          <a href="#reserve" class="hero__cta reveal sans" data-target="#reserve">
+            ご予約・ご相談 <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="scroll-ind">
+        <span class="lat">scroll</span>
+        <span class="bar"></span>
+      </div>
+    </section>
+
+    <!-- 2. CONCEPT -->
+    <section class="section concept" id="concept" data-screen-label="Concept">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-label">concept</span>
+          <h2 class="sec-title" data-split="">あなたの髪を、活かす。</h2>
+          <p class="sec-lead">変えるのではなく、引き出すという考え方。</p>
+        </div>
+        <div class="concept__grid">
+          <div class="concept__media reveal">
+            <div class="ph">
+              <!-- 差し替え可：images/concept.webp を実写へ -->
+              <img src="images/concept.webp" alt="自然光のなか椅子に座る女性の後ろ姿">
+            </div>
+            <span class="cap">be, as you are.</span>
+          </div>
+          <div class="concept__body">
+            <div class="concept__block reveal">
+              <span class="lat">the name</span>
+              <h3>「きなり」という名前のこと。</h3>
+              <p>きなりとは、染めも漂白もしていない布のいろ「生成り」のこと。ありのままの素材が持つ、やわらかな風合いです。あなたの髪にも、生まれ持った質感やクセという「素材」があります。私たちはそれを無理に変えるのではなく、いちばん心地よく見える形へと引き出していきます。</p>
+            </div>
+            <div class="concept__block reveal">
+              <span class="lat">for you now</span>
+              <h3>変わっていく髪に、寄り添って。</h3>
+              <p>産後の髪質の変化、年齢とともに気になるうねりやツヤ。生活が変われば、髪も少しずつ変わります。今日のあなたの髪をていねいに見て、扱いやすさを最優先に。お急ぎでないご提案を、カウンセリングのなかでご一緒に。無理におすすめすることはありません。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MENU -->
+    <section class="section menu" id="menu" data-screen-label="Menu">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-label">menu &amp; price</span>
+          <h2 class="sec-title" data-split="">手をかけすぎない、料金。</h2>
+          <p class="sec-lead">価格はすべて税込です。所要時間は目安となります。</p>
+        </div>
+        <div class="menu__grid">
+          <div class="cat reveal">
+            <div class="cat__head"><span class="lat">cut</span><span class="jp kinari">カット</span></div>
+            <div class="mrow"><div class="mrow__name">カット</div><div class="mrow__desc">髪質と骨格を見極め、扱いやすい形に。</div><div class="mrow__meta"><div class="mrow__price">¥5,500</div><div class="mrow__time">60min</div></div></div>
+            <div class="mrow"><div class="mrow__name">前髪カット</div><div class="mrow__desc">印象を左右する前髪を、ていねいに。</div><div class="mrow__meta"><div class="mrow__price">¥1,100</div><div class="mrow__time">15min</div></div></div>
+            <div class="mrow"><div class="mrow__name">キッズカット</div><div class="mrow__desc">お子さまのペースに合わせて。</div><div class="mrow__meta"><div class="mrow__price">¥3,300</div><div class="mrow__time">40min</div></div></div>
+          </div>
+          <div class="cat reveal">
+            <div class="cat__head"><span class="lat">color</span><span class="jp kinari">カラー</span></div>
+            <div class="mrow"><div class="mrow__name">ナチュラルカラー</div><div class="mrow__desc">地毛を活かした、肌なじみの良い色に。</div><div class="mrow__meta"><div class="mrow__price">¥7,700</div><div class="mrow__time">90min</div></div></div>
+            <div class="mrow"><div class="mrow__name">グレイカラー</div><div class="mrow__desc">白髪を目立たせず、自然にぼかして。</div><div class="mrow__meta"><div class="mrow__price">¥8,250</div><div class="mrow__time">100min</div></div></div>
+            <div class="mrow"><div class="mrow__name">ハイライト</div><div class="mrow__desc">立体感と、やわらかな透け感を。</div><div class="mrow__meta"><div class="mrow__price">¥11,000〜</div><div class="mrow__time">120min</div></div></div>
+          </div>
+          <div class="cat reveal">
+            <div class="cat__head"><span class="lat">perm</span><span class="jp kinari">パーマ</span></div>
+            <div class="mrow"><div class="mrow__name">デザインパーマ</div><div class="mrow__desc">髪質に合わせた、ゆるやかな動き。</div><div class="mrow__meta"><div class="mrow__price">¥8,800</div><div class="mrow__time">100min</div></div></div>
+            <div class="mrow"><div class="mrow__name">髪質改善ストレート</div><div class="mrow__desc">うねりを落ち着かせ、扱いやすく。</div><div class="mrow__meta"><div class="mrow__price">¥16,500</div><div class="mrow__time">150min</div></div></div>
+          </div>
+          <div class="cat reveal">
+            <div class="cat__head"><span class="lat">care</span><span class="jp kinari">トリートメント・ヘッドスパ</span></div>
+            <div class="mrow"><div class="mrow__name">集中トリートメント</div><div class="mrow__desc">芯から潤いを補い、指どおりよく。</div><div class="mrow__meta"><div class="mrow__price">¥3,300</div><div class="mrow__time">30min</div></div></div>
+            <div class="mrow"><div class="mrow__name">ヘッドスパ</div><div class="mrow__desc">頭皮をほぐし、深く休める時間を。</div><div class="mrow__meta"><div class="mrow__price">¥4,400</div><div class="mrow__time">40min</div></div></div>
+          </div>
+        </div>
+        <div class="menu__note reveal">
+          <span class="lat">our promise</span>
+          メニューはカウンセリングのうえで、ご一緒に決めていきます。<br>ご希望のないかぎり、無理な追加提案はいたしません。
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. STAFF -->
+    <section class="section staff" id="staff" data-screen-label="Stylist">
+      <div class="wrap">
+        <div class="sec-head center reveal">
+          <span class="sec-label">stylist</span>
+          <h2 class="sec-title" data-split="">髪を、急がせない人たち。</h2>
+          <p class="sec-lead">ひとりひとりの「ちょうどいい」を、ともに探します。</p>
+        </div>
+        <div class="staff__grid">
+          <div class="scard reveal">
+            <div class="scard__ph"><img src="images/staff-sato.webp" alt="店長 佐藤結衣のポートレート" loading="lazy"></div>
+            <div class="scard__role">manager</div>
+            <div class="scard__name kinari">佐藤 結衣<small>店長</small></div>
+            <div class="scard__skill">得意：大人のショート・髪質改善</div>
+            <p class="scard__quote">「その方の“ちょうどいい”を、一緒に見つけていきます。」</p>
+          </div>
+          <div class="scard reveal">
+            <div class="scard__ph"><img src="images/staff-takahashi.webp" alt="スタイリスト 高橋諒のポートレート" loading="lazy"></div>
+            <div class="scard__role">stylist</div>
+            <div class="scard__name kinari">高橋 諒<small>スタイリスト</small></div>
+            <div class="scard__skill">得意：メンズ・ニュアンスパーマ</div>
+            <p class="scard__quote">「肩の力を抜いて過ごせる、そんな時間にできたら。」</p>
+          </div>
+          <div class="scard reveal">
+            <div class="scard__ph"><img src="images/staff-hayashi.webp" alt="スタイリスト 林さくらのポートレート" loading="lazy"></div>
+            <div class="scard__role">stylist</div>
+            <div class="scard__name kinari">林 さくら<small>スタイリスト</small></div>
+            <div class="scard__skill">得意：透明感カラー・ボブ</div>
+            <p class="scard__quote">「素材の良さを引き出すお手伝いを、ていねいに。」</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. STYLE GALLERY -->
+    <section class="section styles" id="styles" data-screen-label="Style">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-label">style gallery</span>
+          <h2 class="sec-title" data-split="">引き出した、自然なかたち。</h2>
+          <p class="sec-lead">クセやうねりも活かした、肩の力の抜けた作例を。</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="swiper styleSwiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><div class="sslide__ph"><img src="images/style-bob.webp" alt="ツヤのあるナチュラルボブ" loading="lazy"></div><div class="sslide__label"><span class="sslide__num">01</span><span class="sslide__txt">ツヤのあるナチュラルボブ</span></div></div>
+            <div class="swiper-slide"><div class="sslide__ph"><img src="images/style-wave.webp" alt="産後のうねりを活かしたゆるウェーブ" loading="lazy"></div><div class="sslide__label"><span class="sslide__num">02</span><span class="sslide__txt">産後のうねりを活かしたゆるウェーブ</span></div></div>
+            <div class="swiper-slide"><div class="sslide__ph"><img src="images/style-profile.webp" alt="軽やかな大人レイヤー" loading="lazy"></div><div class="sslide__label"><span class="sslide__num">03</span><span class="sslide__txt">軽やかに動く、大人レイヤー</span></div></div>
+            <div class="swiper-slide"><div class="sslide__ph"><img src="images/style-highlight.webp" alt="透け感のあるハイライト" loading="lazy"></div><div class="sslide__label"><span class="sslide__num">04</span><span class="sslide__txt">透け感をまとうハイライト</span></div></div>
+            <div class="swiper-slide"><div class="sslide__ph"><img src="images/concept.webp" alt="自然体のロングウェーブ" loading="lazy"></div><div class="sslide__label"><span class="sslide__num">05</span><span class="sslide__txt">自然体の、ロングウェーブ</span></div></div>
+          </div>
+        </div>
+        <div class="styles__foot reveal">
+          <button class="sw-btn sw-prev" aria-label="前へ">←</button>
+          <button class="sw-btn sw-next" aria-label="次へ">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PHOTO GALLERY -->
+    <section class="section photos" id="photos" data-screen-label="Photos">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-label">salon</span>
+          <h2 class="sec-title" data-split="">光と、植物と、きなり。</h2>
+          <p class="sec-lead">自然光のとどく店内を、すこしだけご紹介します。</p>
+        </div>
+        <div class="photos__grid">
+          <a href="#lb-facade" class="ptile gradient glb reveal" data-cap="facade">
+            <span class="leaf">facade</span>
+            <div class="ptile__cap"><span class="en">facade</span><span class="jp">通りに面した、きなりの暖簾。</span></div>
+          </a>
+          <a href="images/texture-linen.webp" class="ptile glb-img reveal" data-glightbox="description: .gd-reception">
+            <img src="images/texture-linen.webp" alt="リネンとオリーブの静物" loading="lazy">
+            <div class="ptile__cap"><span class="en">reception</span><span class="jp">余白をとった、静かな受付。</span></div>
+          </a>
+          <a href="images/hero.webp" class="ptile glb-img reveal" data-glightbox="description: .gd-interior">
+            <img src="images/hero.webp" alt="自然光のとどく店内" loading="lazy">
+            <div class="ptile__cap"><span class="en">interior</span><span class="jp">木のぬくもりのセット面。</span></div>
+          </a>
+          <a href="#lb-shampoo" class="ptile gradient glb reveal" data-cap="shampoo">
+            <span class="leaf">shampoo</span>
+            <div class="ptile__cap"><span class="en">shampoo station</span><span class="jp">深く休める、半個室のスパ。</span></div>
+          </a>
+        </div>
+      </div>
+      <div style="display:none">
+        <div class="gd-reception"><strong>Reception ／ 受付</strong><br>きなり色のリネンと植物を添えた、余白のある受付。お待ちのあいだもゆっくりと。</div>
+        <div class="gd-interior"><strong>Salon interior ／ 店内</strong><br>窓からの自然光がとどく、木のセット面。混み合わせず、静かな時間を大切にしています。</div>
+        <div id="lb-facade" class="lb-inline glightbox-desc"><div class="panel"><span class="lat">facade</span></div><div class="meta"><h4>Facade ／ 外観</h4><p>※プレースホルダーです。外観写真に差し替えできます。通りに面した、生成りの暖簾が目印です。</p></div></div>
+        <div id="lb-shampoo" class="lb-inline glightbox-desc"><div class="panel"><span class="lat">shampoo station</span></div><div class="meta"><h4>Shampoo station ／ シャンプー</h4><p>※プレースホルダーです。実写に差し替えできます。半個室で、深く休めるフラットシャンプー台。</p></div></div>
+      </div>
+    </section>
+
+    <!-- 7. ACCESS -->
+    <section class="section access" id="access" data-screen-label="Access">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-label">access</span>
+          <h2 class="sec-title" data-split="">静かな路地の、一階に。</h2>
+          <p class="sec-lead">自由が丘駅より徒歩6分。お子さま連れも歓迎です。</p>
+        </div>
+        <div class="access__grid">
+          <div class="access__info reveal">
+            <dl>
+              <dt>shop</dt><dd>きなり ／ kinari hair</dd>
+              <dt>address</dt><dd>東京都世田谷区奥沢0-0-0 きなりビル 1F<small>東急東横線・大井町線 自由が丘駅 正面口より徒歩6分</small></dd>
+              <dt>tel</dt><dd><a href="tel:0300000000" style="border-bottom:1px solid var(--line)">03-0000-0000</a></dd>
+              <dt>hours</dt><dd>10:00 – 19:00<small>最終受付 カット18:00 ／ カラー・パーマ17:00</small></dd>
+              <dt>closed</dt><dd>毎週火曜・第2/第4水曜</dd>
+              <dt>parking</dt><dd>提携コインパーキングあり<small>2台分のサービス券をご用意しています</small></dd>
+            </dl>
+          </div>
+          <div class="access__map reveal">
+            <!-- 差し替え可：実店舗の住所でembed URLを置き換え -->
+            <iframe title="きなり 地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=%E8%87%AA%E7%94%B1%E3%81%8C%E4%B8%98%E9%A7%85&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. RESERVE -->
+    <section class="section reserve" id="reserve" data-screen-label="Reserve">
+      <div class="wrap">
+        <div class="reserve__inner">
+          <p class="reserve__en reveal">first of all, let's just talk.</p>
+          <h2 class="reveal" data-split="">初めての方も、まずはご相談から。</h2>
+          <p class="reveal">仕上がりのイメージが曖昧でも大丈夫です。今の髪のお悩みやライフスタイルをお聞きしながら、ご一緒に考えます。カウンセリングのみのご来店も歓迎です。</p>
+          <div class="reserve__btns reveal">
+            <a href="tel:0300000000" class="btn-primary">お電話でご予約・ご相談 <span class="lat" style="font-size:13px">03-0000-0000</span></a>
+            <a href="#access" class="btn-ghost" data-target="#access">アクセスを見る</a>
+          </div>
+          <p class="reserve__mock">ご予約の変更・キャンセルは前日までにご連絡ください。当日のご相談も承ります。<br>※こちらはデザインモックです。実際の予約は確定されません。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer class="foot" data-screen-label="Footer">
+    <div class="wrap">
+      <p class="foot__catch kinari reveal">素材のままで、美しい。</p>
+      <div class="foot__row">
+        <div class="foot__brand">
+          <span class="brand__jp kinari">きなり</span>
+          <span class="brand__en" style="display:block;margin-top:4px">kinari hair</span>
+        </div>
+        <nav class="foot__nav">
+          <a href="#concept" data-target="#concept">concept</a>
+          <a href="#menu" data-target="#menu">menu</a>
+          <a href="#staff" data-target="#staff">stylist</a>
+          <a href="#styles" data-target="#styles">style</a>
+          <a href="#photos" data-target="#photos">salon</a>
+          <a href="#access" data-target="#access">access</a>
+          <a href="#reserve" data-target="#reserve">reserve</a>
+        </nav>
+        <div class="foot__sns">
+          <a href="#" aria-label="Instagram">Instagram ↗</a>
+        </div>
+      </div>
+      <div class="foot__copy">© 2026 kinari hair — be, as you are.</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var page = document.querySelector('.page');
+  var hdr = document.querySelector('.hdr');
+  var burger = document.querySelector('.burger');
+  var overlay = document.querySelector('.overlay');
+  var heroBg = document.querySelector('.hero__bg');
+  var heroH1 = document.querySelector('.hero h1');
+  var conceptImg = document.querySelector('.concept__media img');
+  var swiperEl = document.querySelector('.styleSwiper');
+  var prevBtn = document.querySelector('.sw-prev');
+  var nextBtn = document.querySelector('.sw-next');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lenis, swiper, lb, onScroll, inited = false, safety;
+
+  function closeMenu(){
+    if (overlay && overlay.classList.contains('open')){
+      overlay.classList.remove('open');
+      burger && burger.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+  function toggleMenu(){
+    if (!overlay) return;
+    var open = overlay.classList.toggle('open');
+    burger && burger.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  // smooth-scroll nav (event delegation on [data-target])
+  document.addEventListener('click', function(e){
+    var link = e.target.closest('[data-target]');
+    if (!link) return;
+    e.preventDefault();
+    var sel = link.getAttribute('data-target');
+    var target = page && page.querySelector(sel);
+    if (!target) return;
+    closeMenu();
+    if (lenis){
+      lenis.scrollTo(target, { offset: -10, duration: 1.2 });
+    } else {
+      var y = target.getBoundingClientRect().top + window.scrollY - 10;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  });
+  burger && burger.addEventListener('click', toggleMenu);
+
+  function splitChars(el){
+    if (el._split) return;
+    el._split = true;
+    var text = el.textContent;
+    el.textContent = '';
+    el.setAttribute('aria-label', text);
+    [].forEach.call(text, function(ch){
+      var span = document.createElement('span');
+      span.className = 'ch';
+      span.setAttribute('aria-hidden', 'true');
+      span.textContent = ch === ' ' ? ' ' : ch;
+      span.style.whiteSpace = 'pre';
+      el.appendChild(span);
+    });
+  }
+
+  function initSwiper(Swiper, autoplay){
+    if (!swiperEl) return;
+    swiper = new Swiper(swiperEl, {
+      loop: true, slidesPerView: 'auto', centeredSlides: true, spaceBetween: 24,
+      speed: 1000, grabCursor: true,
+      autoplay: autoplay ? { delay: 4500, disableOnInteraction: false } : false,
+      navigation: { prevEl: prevBtn, nextEl: nextBtn }
+    });
+  }
+
+  function init(){
+    if (inited) return;
+    inited = true;
+    clearTimeout(safety);
+    var gsap = window.gsap, ScrollTrigger = window.ScrollTrigger,
+        Lenis = window.Lenis, Swiper = window.Swiper, GLightbox = window.GLightbox;
+    gsap.registerPlugin(ScrollTrigger);
+
+    onScroll = function(){
+      if (!hdr) return;
+      hdr.classList.toggle('scrolled', window.scrollY > 60);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    lb = GLightbox({ selector: '.glb, .glb-img', touchNavigation: true, loop: true });
+
+    if (reduced){
+      page.classList.add('no-anim');
+      initSwiper(Swiper, false);
+      ScrollTrigger.refresh();
+      return;
+    }
+
+    lenis = new Lenis({ duration: 1.15, smoothWheel: true,
+      easing: function(t){ return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+
+    var splitTargets = [];
+    page.querySelectorAll('[data-split]').forEach(function(el){ splitTargets.push(el); });
+    if (heroH1) splitTargets.push(heroH1);
+    splitTargets.forEach(function(el){ splitChars(el); });
+
+    page.classList.add('is-ready');
+    var heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    if (heroH1){
+      heroTl.from(heroH1.querySelectorAll('.ch'),
+        { yPercent: 110, opacity: 0, duration: 1, stagger: 0.045 }, 0.15);
+    }
+    heroTl.from(page.querySelectorAll('.hero .reveal'),
+      { y: 24, opacity: 0, duration: 0.9, stagger: 0.12 }, 0.5);
+
+    var reveals = page.querySelectorAll('.section .reveal, .foot .reveal');
+    reveals.forEach(function(el){
+      gsap.set(el, { opacity: 1 });
+      if (el.matches('.sec-head')){
+        var tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 82%', once: true } });
+        tl.from(el.querySelectorAll('.sec-label, .sec-lead, .concept__block, p, h3, span'),
+          { y: 24, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08 }, 0);
+        var titleChars = el.querySelectorAll('.sec-title .ch');
+        if (titleChars.length){
+          tl.from(titleChars, { yPercent: 90, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.03 }, 0.1);
+        }
+      } else {
+        gsap.set(el, { opacity: 0, y: 24 });
+        ScrollTrigger.create({
+          trigger: el, start: 'top 86%', once: true,
+          onEnter: function(){ gsap.to(el, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }); }
+        });
+      }
+    });
+
+    [['.menu__grid .cat', '.menu__grid'], ['.staff__grid .scard', '.staff__grid'], ['.photos__grid .ptile', '.photos__grid']]
+      .forEach(function(pair){
+        var items = page.querySelectorAll(pair[0]);
+        var trigger = page.querySelector(pair[1]);
+        if (!items.length || !trigger) return;
+        gsap.set(items, { opacity: 0, y: 24 });
+        ScrollTrigger.create({
+          trigger: trigger, start: 'top 84%', once: true,
+          onEnter: function(){ gsap.to(items, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.08 }); }
+        });
+      });
+
+    if (heroBg){
+      gsap.to(heroBg, { yPercent: 8, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    }
+    if (conceptImg){
+      gsap.fromTo(conceptImg, { yPercent: -6 }, { yPercent: 6, ease: 'none',
+        scrollTrigger: { trigger: '#concept', start: 'top bottom', end: 'bottom top', scrub: true } });
+    }
+
+    initSwiper(Swiper, true);
+    setTimeout(function(){ ScrollTrigger.refresh(); }, 300);
+  }
+
+  function waitForLibs(tries){
+    tries = tries || 0;
+    var ready = window.gsap && window.ScrollTrigger && window.Lenis && window.Swiper && window.GLightbox;
+    if (ready){ init(); return; }
+    if (tries > 120){ if (page) page.classList.add('no-anim'); return; }
+    setTimeout(function(){ waitForLibs(tries + 1); }, 60);
+  }
+
+  // safety: if libs never load, show content anyway
+  safety = setTimeout(function(){ if (!inited && page) page.classList.add('no-anim'); }, 2600);
+  waitForLibs();
+})();
+</script>
+</body>
+</html>
